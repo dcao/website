@@ -1,21 +1,9 @@
 import lume from "lume/mod.ts";
+import feed from "lume/plugins/feed.ts";
 import tailwindcss from "lume/plugins/tailwindcss.ts";
 import date from "lume/plugins/date.ts";
 import picture from "lume/plugins/picture.ts";
 import transformImages from "lume/plugins/transform_images.ts";
-
-// site.use(feed({
-//   output: ["/posts.rss", "/posts.json"],
-//   query: "type=post",
-//   info: {
-//     title: "=site.title",
-//     description: "=site.description",
-//   },
-//   items: {
-//     title: "=title",
-//     description: "=excerpt",
-//   },
-// }));
 
 import anchor from "markdown-it-anchor";
 import sidenotePlugin from "./plugins/sidenotes/index.js";
@@ -51,5 +39,22 @@ site.preprocess([".md"], (pages) => {
       page.data.title = page.src.path.split("/")[2];
   }
 });
+
+// Film RSS feed.
+site.use(feed({
+  output: ["/films/feed.rss", "/films/feed.json"],
+  query: "film",
+  limit: null,
+  sort: "watched=desc",
+  info: {
+    title: "David's film log",
+    description: "We have Letterboxd at home",
+  },
+  items: {
+    title: "=title",
+    description: "=description",
+    published: "=watched",
+  },
+}));
 
 export default site;

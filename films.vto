@@ -4,6 +4,7 @@ layout: layouts/base-new.vto
 ---
 
 <h1 class="pl-39">'s film log</h1>
+<p class="">(<a href="/films/feed.rss" class="underline hover:text-keynote-800">RSS feed</a>)</p>
 <div class="mt-24">
     <div class="">
         {{ for post of search.pages("film", "watched date").reverse() }}
