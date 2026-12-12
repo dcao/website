@@ -11,7 +11,6 @@ layout: layouts/base-new.vto
                 <p class="text-keynote-400">{{ (post.watched ?? post.date) |> date("yyyy-MM-dd") }}</p>
                 <div class="flex flex-col">
                     <p class="text-black"><a href="{{ post.url }}" class="underline">{{ post.url.split("/")[2] }}</a> <span class="ml-1 font-univers text-gray-500">{{ post.year }}</span></p>
-                    {{> console.log(post.director) }}
                     <p class="text-gray-600">{{ post.director.map(x => x.slice(2, -2)).join(", ") }}</p>
                 </div>
                 <div class="flex flex-col">
