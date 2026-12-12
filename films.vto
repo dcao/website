@@ -1,0 +1,27 @@
+---
+bareTitle: David's film log
+layout: layouts/base-new.vto
+---
+
+<h1 class="pl-39">'s film log</h1>
+<div class="mt-24">
+    <div class="">
+        {{ for post of search.pages("film", "watched date").reverse() }}
+            <div class="mb-4 grid grid-cols-1 lg:grid-cols-[6em_22em_1fr] lg:gap-2 items-baseline">
+                <p class="text-keynote-400">{{ (post.watched ?? post.date) |> date("yyyy-MM-dd") }}</p>
+                <div class="flex flex-col">
+                    <p class="text-black"><a href="{{ post.url }}" class="underline">{{ post.url.split("/")[2] }}</a> <span class="ml-1 font-univers text-gray-500">{{ post.year }}</span></p>
+                    {{> console.log(post.director) }}
+                    <p class="text-gray-600">{{ post.director.map(x => x.slice(2, -2)).join(", ") }}</p>
+                </div>
+                <div class="flex flex-col">
+                    <div class="grid grid-cols-[4.25em_2.5em] gap-1 items-baseline">
+                        <p class="text-keynote-900 stars text-xl" style="--rating: {{ post.rating }}"></p>
+                        <p>{{post.rating}}</p>
+                    </div>
+                    <p class="text-keynote-800">{{ post.description }}</p>
+                </div>
+            </div>
+        {{ /for }}
+    </div>
+</div>

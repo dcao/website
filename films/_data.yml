@@ -1,0 +1,6 @@
+layout: layouts/film.vto
+tags:
+  - film
+# transformImages:
+#   resize: [400] # Set 200px width, calculate the height automatically
+#   format: webp

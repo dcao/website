@@ -170,6 +170,13 @@ main {
         margin-top: 1.75em;
         margin-bottom: 1.75em;
     }
+
+    blockquote {
+        border-left: 2px solid var(--color-keynote-700);
+        color: var(--color-keynote-700);
+        padding-left: 0.75em;
+        opacity: 75%;
+    }
 }
 
 @font-face {
@@ -476,4 +483,15 @@ main {
     font-weight: bold;
     font-style: normal;
     font-display: swap;
+}
+
+.stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+}
+
+.stars::before {
+  content: '★★★★★';
+  background: linear-gradient(90deg, var(--color-keynote-500) var(--percent), #dedede var(--percent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
