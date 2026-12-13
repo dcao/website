@@ -175,7 +175,7 @@ main {
         border-left: 2px solid var(--color-keynote-700);
         color: var(--color-keynote-700);
         padding-left: 0.75em;
-        opacity: 75%;
+        opacity: 85%;
     }
 }
 
@@ -487,11 +487,13 @@ main {
 
 .stars {
   --percent: calc(var(--rating) / 5 * 100%);
+  font-family: Arial, sans-serif;
+  font-size: 1.25rem;
 }
 
 .stars::before {
   content: '★★★★★';
-  background: linear-gradient(90deg, var(--color-keynote-500) var(--percent), #dedede var(--percent));
+  background: linear-gradient(90deg, var(--color-keynote-800) var(--percent), var(--color-keynote-200) var(--percent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

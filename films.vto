@@ -3,8 +3,8 @@ bareTitle: David's film log
 layout: layouts/base-new.vto
 ---
 
-<h1 class="pl-39">'s film log</h1>
-<p class="">(<a href="/films/feed.rss" class="underline hover:text-keynote-800">RSS feed</a>)</p>
+<h1 class="mt-10 text-keynote-900">Film log <span class="text-keynote-500">(i.e., we have Letterboxd at home)</span></h1>
+<p class="mt-4">(<a href="/films/feed.rss" class="underline hover:text-keynote-800">RSS feed</a>)</p>
 <div class="mt-24">
     <div class="">
         {{ for post of search.pages("film", "watched date").reverse() }}
@@ -15,11 +15,11 @@ layout: layouts/base-new.vto
                     <p class="text-gray-600">{{ post.director.map(x => x.slice(2, -2)).join(", ") }}</p>
                 </div>
                 <div class="flex flex-col">
-                    <div class="grid grid-cols-[4.25em_2.5em] gap-1 items-baseline">
-                        <p class="text-keynote-900 stars text-xl" style="--rating: {{ post.rating }}"></p>
-                        <p>{{post.rating}}</p>
+                    <div class="flex flex-row gap-1 items-baseline">
+                        <p class="text-keynote-800 stars text-xl" style="--rating: {{ post.rating }}"></p>
+                        <p class="text-keynote-800">{{post.rating}}</p>
                     </div>
-                    <p class="text-keynote-800">{{ post.description }}</p>
+                    <p class="text-keynote-700">{{ post.description }}</p>
                 </div>
             </div>
         {{ /for }}

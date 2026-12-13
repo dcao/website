@@ -3,17 +3,23 @@ layout: layouts/base-new.vto
 ---
 
 
-<div class="mt-32">
+<div class="grid gap-2 grid-cols-1 gap-8 lg:gap-4 lg:grid-cols-13">
+<a href="/films" class="mt-8 lg:col-start-7 lg:col-span-6 underline hover:text-keynote-900">back to all films</a>
+</div>
+<div class="mt-24">
     <div class="grid gap-2 grid-cols-1 gap-8 lg:gap-4 lg:grid-cols-13">
         <div class="font-xanh text-2xl lg:col-start-7 lg:col-span-6">
             <p class="text-keynote-500">{{ (watched ?? date) |> date("yyyy-MM-dd") }}</p>
             <p class="font-xanh text-2xl lg:row-start-1 lg:col-start-7 lg:col-span-6">{{ url.split("/")[2] }}</p>
-            <div class="mt-4 font-univers-wide text-sm text-keynote-500">
+            <div class="mt-2 font-univers-wide text-sm text-keynote-500">
                 {{ if year }}<p>released <span class="text-keynote-800">{{ year }}</p>{{ /if }}
                 <p>directed by <span class="text-keynote-800">{{ director.map(x => x.slice(2, -2)).join(", ") }}</p>
             </div>
-            <p class="mt-2 font-univers-wide text-base text-keynote-800"><span class="stars text-2xl" style="--rating: {{ rating }};"></span> {{ rating }}</p>
-            <p class="font-univers-wide text-base text-keynote-800">{{ description }}</p>
+            <div class="font-univers-wide mt-4 flex flex-row gap-1 items-baseline">
+                <p class="stars text-2xl" style="--rating: {{ rating }};"></p>
+                <p class="text-base text-keynote-800">{{ rating }}</p>
+            </div>
+            <p class="font-univers text-lg text-keynote-700">{{ description }}</p>
         </div>
         <div class="lg:row-start-1 lg:col-start-4 lg:col-span-3 max-w-prose">
         {{ if wip }}
@@ -41,7 +47,7 @@ layout: layouts/base-new.vto
         </div>
         -->
 
-        <main class="text-gray-600 text-lg lg:col-start-7 lg:col-span-6 max-w-prose">
+        <main class="text-gray-800 lg:col-start-7 lg:col-span-6 max-w-prose">
             {{ content }}
         </main>
     </div>
